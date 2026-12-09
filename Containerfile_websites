@@ -1,0 +1,15 @@
+FROM fedora:latest as baseInstalls
+RUN dnf install -y httpd
+RUN systemctl enable httpd
+EXPOSE 80
+ENTRYPOINT httpd -D FOREGROUND
+
+FROM baseInstalls as website1
+RUN echo "assignment 6 website 1" > website1.html
+COPY website1.html /var/www/html/
+LABEL website=1
+
+FROM baseInstalls as website2
+RUN echo "assignment 6 website 2" > website2.html
+COPY website2.html /var/www/html/
+LABEL website=2
